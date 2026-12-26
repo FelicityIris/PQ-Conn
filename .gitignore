@@ -1,0 +1,31 @@
+# Build artifacts & Local Dependencies
+build/
+build-*/
+cmake-build-*/
+.deps/
+
+# vcpkg
+vcpkg_installed/
+
+# IDEs
+.idea/
+.vscode/
+.vs/
+
+# Compiled Binaries
+*.exe
+*.dll
+*.so
+*.a
+*.lib
+*.pdb
+
+# Temporary Files
+*.log
+*.tmp
+
+# Secrets and local keys
+*.pem
+*.key
+*.priv
+
