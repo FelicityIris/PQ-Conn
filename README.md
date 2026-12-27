@@ -17,7 +17,9 @@ vcpkg-cmake:x64-linux 2026-12-15
 ## Build
 Linux
 ```
-./build.sh
+./build.sh              # Configure and build Debug
+./build.sh --test       # Build Debug and run tests
+./build.sh --help       # Show usage help
 ```
 Windows
 ```
