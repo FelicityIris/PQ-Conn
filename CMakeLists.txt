@@ -37,6 +37,15 @@ target_link_libraries(pqconn_common INTERFACE
     nlohmann_json::nlohmann_json
 )
 
+# Cryptographic Library
+add_library(pqconn_crypto STATIC
+	src/crypto/openssl/kem.cxx
+)
+
+target_link_libraries(pqconn_crypto PUBLIC
+	pqconn_common
+)
+
 # Compiler warnings
 if(MSVC)
     target_compile_options(pqconn_common INTERFACE
@@ -68,3 +77,22 @@ add_executable(pqconn-server
 target_link_libraries(pqconn-server PRIVATE
     pqconn_common
 )
+
+# Testing
+include(CTest)
+
+if (BUILD_TESTING)
+	find_package(GTest CONFIG REQUIRED)
+
+	add_executable(test_kem
+		tests/crypto/test_kem.cxx
+	)
+
+	target_link_libraries(test_kem PRIVATE
+		pqconn_crypto
+		GTest::gtest_main
+	)
+
+	include(GoogleTest)
+	gtest_discover_tests(test_kem)
+endif()
