@@ -33,3 +33,6 @@ Windows
 - [Asio C++ Library](https://think-async.com/Asio/)
 - [nlohmann/json](https://github.com/nlohmann/json)
 - [GoogleTest](https://google.github.io/googletest/)
+
+## License
+This project is licensed under the GNU Public License version 3, a copy of it has been provided in the source repository.
